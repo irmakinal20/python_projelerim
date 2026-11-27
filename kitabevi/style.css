@@ -1,0 +1,306 @@
+/* =================================================================
+   1. GENEL AYARLAR VE SIFIRLAMA (RESET)
+================================================================= */
+/* Tüm elementlerin boyut hesaplamasını standartlaştırır */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Biraz daha yumuşak bir gri */
+    color: #333;
+    line-height: 1.6;
+    /* Üstteki sabit menünün altında içerik kalmaması için üstten boşluk bırakıyoruz */
+    padding-top: 80px; 
+    padding-bottom: 50px;
+}
+
+/* Yardımcı Sınıflar */
+.hidden { display: none !important; }
+
+/* Link ve Buton Sıfırlama */
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; transition: all 0.3s ease; }
+
+/* =================================================================
+   2. ÜST BAR (NAVİGASYON) - DÜZELTİLDİ
+================================================================= */
+#topbar {
+    background-color: #fff;
+    padding: 15px 30px; /* Sağdan soldan biraz daha boşluk */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    
+    /* Menüyü sayfaya sabitliyoruz */
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%; /* Tam genişlik */
+    z-index: 1000; /* Diğer her şeyin üstünde dursun */
+    height: 80px; /* Sabit yükseklik */
+}
+
+#topbar h2 { 
+    font-size: 1.6rem; 
+    color: #007bff; 
+    font-weight: 700;
+}
+
+.nav-buttons button {
+    background: transparent;
+    color: #555;
+    font-weight: 600;
+    padding: 10px 20px;
+    margin-left: 5px;
+    border-radius: 25px; /* Daha yuvarlak butonlar */
+}
+.nav-buttons button:hover { 
+    background-color: #eef2f7; 
+    color: #007bff; 
+    transform: translateY(-2px); /* Hafif yukarı kalkma efekti */
+}
+
+/* =================================================================
+   3. GİRİŞ EKRANI (AUTH PANEL)
+================================================================= */
+/* Giriş ekranı fixed navbar'ın altında kalmasın diye onu kapsayan özel ayar */
+#authPanel {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2000; /* Navbarın üstüne çıksın */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Daha modern bir gradient */
+}
+
+.auth-box {
+    background: white;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    width: 90%; /* Mobilde taşmasın */
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+.auth-box input:focus { border-color: #007bff; }
+
+.auth-box button {
+    width: 100%;
+    padding: 15px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+.auth-box button:hover { background-color: #0056b3; box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3); }
+
+/* =================================================================
+   4. ANA SAYFA DÜZENİ VE KARTLAR - DÜZELTİLDİ
+================================================================= */
+/* Tüm sayfaların içinde duracağı ana kapsayıcı */
+.page {
+    width: 92%; /* Kenarlardan biraz boşluk kalsın */
+    max-width: 1200px; /* Çok geniş ekranlarda içeriği ortada tut */
+    margin: 30px auto; /* Üstten boşluk, sağ-sol otomatik ortala */
+}
+
+h1, h2, h3 { color: #2c3e50; }
+.page > h2 { text-align: center; margin-bottom: 30px; font-size: 2em; }
+
+/* Grid Yapısı (Mağaza, Favoriler, Sepet) */
+#storeList, #favoriteList, #cartList {
+    display: grid;
+    /* Kartlar en az 240px olsun, sığdığı kadar yan yana koy */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px; /* Kartlar arası boşluk */
+}
+
+/* Kart Tasarımı */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #eee;
+}
+.card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+}
+
+/* Kitap Kapakları (Renkli Kutular) */
+.book-cover-placeholder {
+    height: 160px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: 800;
+    font-size: 1.2em;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.7);
+    cursor: pointer;
+    padding: 15px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+
+/* Fiyat ve Ana Butonlar */
+.price {
+    font-size: 1.4rem;
+    color: #27ae60;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+}
+.card button:disabled { background-color: #bdc3c7; color: #7f8c8d; cursor: not-allowed; }
+.card button:hover:not(:disabled) {filter: brightness(1.1);}
+
+/* =================================================================
+   5. YENİ EKLENENLER: SEPET BUTONLARI VE YORUMLAR
+================================================================= */
+
+/* Sepet Miktar Butonları (+ / -) */
+.qty-btn {
+    background-color: #f0f2f5;
+    color: #333;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1.2em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 10px;
+    border: 2px solid #e1e4e8;
+}
+.qty-btn:hover { background-color: #007bff; color: white; border-color: #007bff; }
+
+/* Yorum Bölümü Ana Alanı */
+.comment-section {
+    margin-top: 50px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Yorum Yapma Formu */
+.comment-form {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+
+.comment-form select, 
+.comment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+.comment-form input:focus, .comment-form select:focus, .comment-form textarea:focus { border-color: #007bff; }
+.comment-form textarea { height: 100px; resize: vertical; }
+
+/* Tekil Yorum Kutusu */
+.comment-box {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-left: 6px solid #007bff; /* Sol tarafta mavi çizgi */
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+.star-rating { color: #f1c40f; font-size: 1.3em; letter-spacing: 3px; }
+
+/* =================================================================
+   6. KİTAP DETAY SAYFASI
+================================================================= */
+#bookDetailsPage {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+#detailCover {
+    height: 350px;
+    width: 100%;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    font-weight: 800;
+    color: #333;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+    margin-bottom: 30px;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+}
+
+/* =================================================================
+   7. DİĞER (Admin, Modal vb.)
+================================================================= */
+.filters { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+.filters input, .filters select { padding: 12px 20px; border: 2px solid #eee; border-radius: 30px; outline: none; font-size: 1rem; }
+.filters input:focus, .filters select:focus { border-color: #007bff; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; margin-top: 20px; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+th { background-color: #007bff; color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+tr:last-child td { border-bottom: none; }
+tr:hover { background-color: #f9f9f9; }
+
+#invoiceModal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 3000;
+    display: flex; justify-content: center; align-items: center;
+    backdrop-filter: blur(5px);
+}
+.invoice-box {
+    background: white; padding: 40px; border-radius: 16px;
+    width: 90%; max-width: 600px; max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.invoice-header { border-bottom: 3px dashed #eee; padding-bottom: 20px; margin-bottom: 20px; text-align: center; }
+.invoice-total { font-size: 1.5em; font-weight: 800; text-align: right; margin-top: 20px; color: #2c3e50; }
+
+
